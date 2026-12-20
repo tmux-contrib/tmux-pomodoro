@@ -58,8 +58,8 @@ impl rusqlite::types::FromSql for SessionKind {
 }
 
 impl rusqlite::types::ToSql for SessionKind {
-    fn to_sql(&self) -> rusqlite::Result<rusqlite::types::ToSqlOutput<'_>> {
-        Ok(self.to_string().into())
+    fn to_sql(&self, a: rusqlite::types::Assign<'_>) -> rusqlite::Result<()> {
+        a.assign_transient_text(self.to_string())
     }
 }
 
@@ -187,8 +187,8 @@ impl rusqlite::types::FromSql for SessionEventKind {
 }
 
 impl rusqlite::types::ToSql for SessionEventKind {
-    fn to_sql(&self) -> rusqlite::Result<rusqlite::types::ToSqlOutput<'_>> {
-        Ok(self.to_string().into())
+    fn to_sql(&self, a: rusqlite::types::Assign<'_>) -> rusqlite::Result<()> {
+        a.assign_transient_text(self.to_string())
     }
 }
 
